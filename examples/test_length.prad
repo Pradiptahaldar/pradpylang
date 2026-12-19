@@ -1,0 +1,7 @@
+keep name = "PradPyLang"
+keep numbers = [10, 20, 30, 40]
+
+show(length(name))
+show(length(numbers))
+show(length("Hello World"))
+show(length(100))

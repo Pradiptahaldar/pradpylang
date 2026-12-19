@@ -238,6 +238,17 @@ class ExpressionInterpreter:
                     continue
                 result.append(item)
             return result
+        if name == "length":
+            if len(expression.arguments) != 1:
+                raise RuntimeError(
+                    "length() expects exactly one argument."
+                )
+            value = self.evaluate(expression.arguments[0])
+            if isinstance(value, (str, list)):
+                return len(value)
+            raise RuntimeError(
+                "length() expects a string or list."
+            )
         task = self.functions.get(name)
         from .functions import execute_task
         return execute_task(self, task, expression.arguments)
